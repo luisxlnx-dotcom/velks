@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0d14;
+  color: #eef0f8;
+  font-feature-settings: "ss01" on, "cv01" on;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: rgba(108, 92, 231, 0.35);
+  color: #ffffff;
+}
+
+/* Visible keyboard focus */
+:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0d14;
+}
+::-webkit-scrollbar-thumb {
+  background: #232a3d;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2e3650;
+}
+
+@layer components {
+  .glass-panel {
+    @apply relative rounded-xl2 border border-white/[0.08] bg-ink-800/60 backdrop-blur-xl shadow-glass;
+  }
+
+  .glass-panel-hover {
+    @apply transition-all duration-300 hover:border-signal-violet/40 hover:shadow-glow hover:-translate-y-1;
+  }
+
+  .bg-grid {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.28em] text-signal-cyan/80;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-signal-violet px-6 py-3 text-sm font-semibold text-white shadow-glow transition-all duration-300 hover:bg-signal-violetDeep hover:shadow-[0_0_0_1px_rgba(108,92,231,0.6),0_0_56px_rgba(108,92,231,0.4)] active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-semibold text-mist-100 backdrop-blur-md transition-all duration-300 hover:border-white/30 hover:bg-white/[0.07] active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-mist-300 transition-colors duration-200 hover:text-mist-100;
+  }
+
+  .section-label {
+    @apply font-mono text-xs uppercase tracking-[0.24em] text-mist-500;
+  }
+}
